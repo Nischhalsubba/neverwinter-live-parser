@@ -77,3 +77,9 @@ flowchart LR
 ## Maintainer review checklist
 
 Before changing critical product behavior or public claims, use the [Combat-log regression matrix](docs/COMBAT_LOG_REGRESSION_MATRIX.md) to record evidence, verification and rollback expectations.
+
+## Troubleshooting and targeted checks
+
+From `app/`, `npm run typecheck` checks renderer and Electron TypeScript, `npm test` runs Vitest, and `npm run build` compiles both application targets. `npm run check` combines all three. `npm run dist:win-portable` and `npm run dist:win-unpacked` package Windows builds; they are separate from ordinary development validation.
+
+For parser regressions, use sanitized log fixtures, identify the relevant game version, and compare parsed event counts and derived metrics with the documented regression matrix. Do not infer calculation correctness from a successful build alone.
